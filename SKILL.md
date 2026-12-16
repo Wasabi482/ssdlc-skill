@@ -37,7 +37,9 @@ It keeps two things true at all times:
    - **Missing, existing or deployed project (code already there):** follow
      [references/existing-project.md](references/existing-project.md). It asks whether to
      handle just the requested change or onboard the whole system. Never block a client change
-     or an urgent fix on full onboarding.
+     or an urgent fix on full onboarding. If the project is still in development (not
+     deployed), ask the user for permission to regenerate its seed, fixture and development
+     database data with generated test data, as described there. Never do it without a yes.
    - **Present:** read it. Show a short status (how many requirements are Yes / Partial / No)
      and the remaining duration (run the estimate script, see phase 2).
    - If `docs/risk-register.md` exists, mention in one line any finding past its fix deadline

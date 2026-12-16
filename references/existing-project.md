@@ -14,6 +14,47 @@ onboarding: the scoped path below lets work start right away.
 Option 1 can grow into option 2 later. Each new change maps a bit more of the system, and the
 full onboarding can be done whenever there is time.
 
+Also ask, unless the code or docs already make it clear: **is the system deployed (live), or
+still in development?** If it is still in development, offer the data reset below on either
+path. Only do it if the user says yes.
+
+## Still in development: regenerate the data with test data
+
+A project still in development may hold data of unknown origin (copied from production, real
+client records, old test leftovers). Replace it with generated test data so development and
+tests start from a known, safe state (ISO 27001 A 8.33).
+
+**Always ask permission first.** Never start this on your own, even when the project is
+clearly in development. Ask once before starting:
+
+> This project is still in development. Do you want me to regenerate its data with generated
+> test data (seed files, fixtures and the development database)? Nothing is changed until you
+> approve the plan.
+
+If the user says no, skip this section and do not ask again in this session. If yes, ask again
+at step 3 before anything is deleted or rewritten, and again before each later step that
+deletes data.
+
+1. **Find the data** (read-only). Seed scripts, fixtures, factories, SQL dumps, sample
+   CSV/JSON files, and the development database the project's config points to.
+2. **Confirm the target is not production.** Read the database host, name and environment
+   from the config or `.env`. Stop if it points to production, a shared server, or is unclear,
+   and ask the user. Never run this on a deployed system.
+3. **Show the plan and ask before deleting anything:** which files get rewritten, which
+   database gets reset, and whether to back up the current data first (offer a local dump).
+4. **Generate test data.** Rewrite the seed and fixture files with fake data that covers every
+   model and relation the app needs: valid records, edge cases (empty, max length, special
+   characters), and one user per role. Use the project's existing seeder or factory tool and a
+   fake-data library already installed (Faker, @faker-js/faker, etc.); only propose a new
+   dependency if none exists. Use clearly fake values (`@example.com` emails, `555` phone
+   numbers, test card numbers) and a fixed random seed so runs are repeatable.
+5. **Reset and reseed** the development database with the project's own commands (for example
+   migrate fresh + seed), then run the test suite to prove the app works on the new data.
+6. **Record it:** the work is a sized issue like any other, and the PR's security notes say
+   the old data was replaced with generated test data. Any real personal data found in the
+   repo or its git history goes to `docs/risk-register.md`, since deleting the file does not
+   remove it from history.
+
 ## 2. Path A: just this change (scoped)
 
 1. **Get the client's request.** Ask for the document or the typed request, the same as

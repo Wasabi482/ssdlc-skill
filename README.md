@@ -95,6 +95,14 @@ Maps the whole system when there is time:
 4. Sizes the existing open issues, puts them in milestones, and shows the time needed to close
    the gaps.
 
+### Still in development
+
+If the project is not deployed yet, the skill asks for your permission to replace its data with
+generated test data. Nothing happens without your yes. If you agree, it rewrites seed and fixture files with fake data (every model, edge cases, one user per role),
+then resets and reseeds the development database. It checks first that the database is not
+production, asks before deleting anything, offers a backup, and runs the tests afterwards. Real
+personal data found in the repo goes to the risk register.
+
 Urgent fixes on the live system can use the hotfix path at any time. Onboarding never blocks
 them, and it never changes production.
 
