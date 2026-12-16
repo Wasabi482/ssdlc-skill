@@ -46,3 +46,7 @@ Restart Claude Code. The skill starts when you begin development work, or type `
 | `references/` | One file per phase, plus the change flow and project security checklist |
 | `scripts/estimate.py` | Sums issue sizes into total and remaining duration (`--test` runs its self-check) |
 | `scripts/render_view.py` | Builds the requirements and plan web page (`--test` runs its self-check) |
+
+## License
+
+MIT. See [LICENSE](LICENSE).
