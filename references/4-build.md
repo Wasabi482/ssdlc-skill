@@ -12,6 +12,18 @@
 - If the work turns out bigger than its size label, tell the user. Split it into a new issue
   and show the added time.
 
+## Test data (ISO 27001 A 8.33)
+- Use generated or fake data in tests, fixtures and seed files. Never copy real production
+  data into tests, the repo, or development databases.
+- If production data is truly needed (for example to reproduce a bug), ask the user first,
+  mask or anonymize it, record the approval in the PR, and delete it when done.
+
+## Code from others (ISO 27001 A 8.30, 5.21)
+- Code from contractors, copied snippets and AI-generated code (including Claude's) follow the
+  same rules, tests and review as any other code. Nothing is merged unreviewed.
+- When adding a dependency, check its license fits the project (for example, flag GPL/AGPL in
+  closed-source client work) and that it is maintained.
+
 ## Branches and PRs
 
 Read the **PR mode** line at the top of `docs/requirements-traceability.md`. If it is missing,
@@ -50,6 +62,11 @@ writing or changing.
 - No secrets, keys or passwords in code, config files in git, or logs.
 - Do not log passwords, tokens or full personal data.
 - Use HTTPS for every outside call. Do not turn off certificate checks.
+- Encrypt the fields and files marked "encryption at rest" in the requirements, using the
+  framework's or platform's tested encryption. Keys come from a secret manager or the host's
+  key service, never from the code, and can be rotated.
+- Write the audit trail entries the requirements ask for (who, what, when), and never put
+  passwords or full personal data in them.
 
 ## Errors
 - Show users generic error messages. Keep stack traces and details in server logs only.

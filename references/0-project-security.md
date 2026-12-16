@@ -61,6 +61,11 @@ Status values: Pass / Fail / N/A / Unknown
 - [ ] Only named people can deploy to production - Owner: - Status:
 - [ ] Shared accounts and passwords avoided; a password manager is used - Owner: - Status:
 
+### Configuration baseline (ISO 27001 A 8.9, 8.31)
+- [ ] `docs/config-baseline.md` lists the secure settings per environment (dev, staging,
+      production): debug off, HTTPS, headers, CORS, session settings, encryption, log level,
+      allowed ports. Values only, never secrets. Changes go through PRs - Owner: - Status:
+
 ### Secrets
 - [ ] Production secrets live in a secret manager or the host's environment settings, never in chat or the repo - Owner: - Status:
 - [ ] Development, staging and production use different keys and databases - Owner: - Status:
@@ -94,6 +99,8 @@ Status values: Pass / Fail / N/A / Unknown
 | Task | How often | Owner | Last done |
 |------|-----------|-------|-----------|
 | Update dependencies and fix scan alerts | Monthly | | |
+| Review `docs/risk-register.md`: overdue fixes, accepted risks due for review | Monthly | | |
+| Check production still matches `docs/config-baseline.md` | Quarterly | | |
 | Review who has access; remove people who left | Quarterly, and when someone leaves | | |
 | Test restoring a backup | Quarterly | | |
 | Rotate production secrets | Yearly, and after any leak or staff change | | |

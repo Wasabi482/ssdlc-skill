@@ -36,3 +36,15 @@ Ask: "Apply this change to the requirements table and create these issues?"
 4. Republish the Artifact page, and show the new total duration and the link in chat.
 
 If the user says no, change nothing.
+
+## Emergency fixes (hotfix)
+
+When production is broken or under attack and waiting would cause harm (ISO 27001 A 8.32):
+
+1. Ask the user to confirm it is an emergency and who approves the hotfix (can be verbal).
+2. Create a sized issue labeled `hotfix` as well as its size. Fix with the smallest safe
+   change. Tests and the secret scan still run; the full review can follow after.
+3. After the fix is live, within 1 working day: complete phase 5 (Verify) on the change,
+   update the traceability table if needed (Change flow), add any remaining risk to
+   `docs/risk-register.md`, and record in the PR: what broke, what was changed, who approved
+   it, and when.

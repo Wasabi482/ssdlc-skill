@@ -28,6 +28,16 @@ For each requirement, check:
 - **Abuse:** how could someone misuse it (guessing IDs, brute force, malicious uploads, spam)?
 - **Laws and rules:** privacy laws (GDPR or local), payment rules (PCI DSS), company policy.
 
+For any feature that stores personal or sensitive data, also ask (ISO 27001 A 5.34, 8.10,
+8.11, 8.15, 8.24):
+- **Retention and deletion:** how long is the data kept, and how is it deleted when a user asks
+  or the period ends?
+- **Masking:** where must data be partly hidden (screens, exports, logs, support tools)?
+- **Encryption at rest:** which fields or files must be encrypted in the database or storage?
+- **Audit trail:** which actions must be recorded (who, what, when), for example logins,
+  permission changes, viewing or exporting personal data, admin actions?
+- **Privacy by design:** collect only the data the feature needs.
+
 Add the needed protections as their own requirements with IDs S1, S2... and source
 "Security (derived from R#)". Examples: login rate limiting, users can only see their own
 records, sensitive fields are not logged.

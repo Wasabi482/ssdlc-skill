@@ -24,7 +24,9 @@ It keeps two things true at all times:
 | 4. Build | Working on an issue | [references/4-build.md](references/4-build.md) |
 | 5. Verify | Ready for PR / merge | [references/5-verify.md](references/5-verify.md) |
 | 6. Release | Ready to release / deploy | [references/6-release.md](references/6-release.md) |
-| Change | New feature, or a change to an existing module, at any time | [references/change-request.md](references/change-request.md) |
+| Change | New feature, or a change to an existing module, at any time; includes emergency hotfixes | [references/change-request.md](references/change-request.md) |
+| Risk register | A finding or risk is not fixed right away | [references/risk-register.md](references/risk-register.md) |
+| ISO 27001 evidence | The user mentions ISO 27001, an audit, or asks where the evidence is | [references/iso27001-evidence.md](references/iso27001-evidence.md) |
 
 ## Start of every development session
 
@@ -32,6 +34,8 @@ It keeps two things true at all times:
    - **Missing:** start at phase 1. Do not write code before the table and plan are approved.
    - **Present:** read it. Show a short status (how many requirements are Yes / Partial / No)
      and the remaining duration (run the estimate script, see phase 2).
+   - If `docs/risk-register.md` exists, mention in one line any finding past its fix deadline
+     and any accepted risk due for review.
    - If the plan is approved but `docs/project-security.md` is missing, run Part A of the
      project security checklist before building. If it exists, mention any overdue Part C task
      in one line.
@@ -77,7 +81,13 @@ browser, and the traceability file's GitHub link.
   The choice is saved as the "PR mode" line in the traceability table.
 - **Totals come from the script**, not mental math:
   `~/.claude/skills/ssdlc/scripts/estimate.py` (see phase 2).
+- **No real production data in tests**, fixtures or development databases.
+- **No silent risk acceptance.** Every unfixed finding goes to `docs/risk-register.md` with a
+  deadline or a named approver. Claude never accepts a risk or records an approval itself.
+- **Releases are signed off** by a named person, with a rollback plan, recorded in the
+  release notes.
 - For security code review, use the `owasp-security-check` skill.
 - SSDLC covers the code. Security for the rest of the project (repository, access, secrets,
   infrastructure, operations, compliance) is in the project security checklist. Never claim
-  the project is fully secure; say what was checked.
+  the project is fully secure or ISO 27001 compliant; say what was checked. Certification is
+  for the company's ISMS, not for a project.

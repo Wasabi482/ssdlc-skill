@@ -70,6 +70,7 @@ proceed (create the repo, or keep the plan in `docs/project-plan.md` for now).
 gh label create large  --color d73a4a --description "~2 hours"  --force
 gh label create medium --color fbca04 --description "~1 hour"   --force
 gh label create small  --color 0e8a16 --description "~30 minutes" --force
+gh label create hotfix --color b60205 --description "Emergency fix" --force
 # Only when Milestones: per module - one milestone per module
 gh api repos/{owner}/{repo}/milestones -f title="Authentication" \
   -f description="Build order: 1 · Covers R1, S1"

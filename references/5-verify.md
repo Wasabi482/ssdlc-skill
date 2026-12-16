@@ -34,6 +34,13 @@ key-like strings (`api_key`, `secret`, `password=`, `BEGIN PRIVATE KEY`, `AKIA`)
 Static analysis: run `semgrep --config auto` only if it is installed or already used in the
 project.
 
+License check (ISO 27001 A 5.21): for new or updated dependencies, run the stack's license tool
+if installed (`npx license-checker --summary`, `pip-licenses`, `go-licenses report ./...`).
+Flag licenses that may not fit the project (GPL/AGPL in closed-source work, no license at all).
+
+Test data check (A 8.33): make sure the diff adds no real personal data to tests, fixtures,
+seed files or logs.
+
 ## 2. Security review of the changed code
 Use the `owasp-security-check` skill on the changed files (`git diff` against the base branch).
 
@@ -44,9 +51,13 @@ Use the `owasp-security-check` skill on the changed files (`git diff` against th
 - Is each mitigation in the threats table done? Update its status.
 
 ## 4. Report
-Add a **Security notes** section to the PR description: checks run, findings by severity with
-file:line and the fix, and open risks. Critical or High findings should be fixed before
-merging; the user decides.
+Add a **Security notes** section to the PR description: checks run (tests, scans, license
+check, review), findings by severity with file:line and the fix, and open risks.
+
+Critical or High findings should be fixed before merging; the user decides. Every finding not
+fixed in this PR goes to `docs/risk-register.md` with a fix-by date from its severity deadline
+(Critical 7 days, High 30, Medium 90), or as an accepted risk approved by the user. See
+[risk-register.md](risk-register.md).
 
 ## 5. Update the traceability table
 When the requirement is fully working, set its **In system** to "Yes" (or "Partial" if some

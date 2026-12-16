@@ -21,6 +21,10 @@ and shows the total project time before work starts.
 - **Project security checklist:** `docs/project-security.md` covers repository settings,
   access, secrets, infrastructure, backups, incident response and compliance.
 - **Pull requests:** one per issue by default, or one per milestone (module) if you ask.
+- **Risk register:** `docs/risk-register.md` records every finding not fixed right away, with
+  fix deadlines by severity (Critical 7 days, High 30, Medium 90) or a named approver.
+- **Releases:** security acceptance tests, a rollback plan, and a named sign-off recorded in
+  the release notes. Emergency hotfixes have their own fast path, recorded afterwards.
 - **Web view:** the table and plan are published as a private claude.ai artifact page that
   updates with the project.
 
@@ -45,6 +49,26 @@ By default, every module gets its own GitHub milestone holding all of that modul
 Modules are built in dependency order: foundations such as setup, database and authentication
 first, then core features, then the rest.
 
+## ISO 27001
+
+The skill carries out the development controls of ISO/IEC 27001:2022 Annex A (mainly 8.25-8.33,
+plus 5.8, 5.21, 5.34, 8.4, 8.8-8.11, 8.15 and 8.24) and keeps the records an auditor asks for:
+
+- Data handling questions in requirements: retention and deletion, masking, encryption at
+  rest, audit trail, privacy by design
+- No real production data in tests
+- Same review and tests for contractor and AI-generated code; license checks and an SBOM per
+  release
+- Configuration baseline per environment (`docs/config-baseline.md`)
+- Risk register with fix deadlines
+- Release sign-off, rollback plan and hotfix records
+- An evidence map from each control to the project file that proves it
+  (`references/iso27001-evidence.md`)
+
+ISO 27001 certifies a company's information security management system, not a project. This
+skill does not make you compliant on its own: the company still needs its policy, training,
+incident management, supplier agreements, risk assessment and audits.
+
 ## Install
 
 ```bash
@@ -65,7 +89,7 @@ Restart Claude Code. The skill starts when you begin development work, or type `
 | Path | Purpose |
 |---|---|
 | `SKILL.md` | Main instructions: phases, session start, rules |
-| `references/` | One file per phase, plus the change flow and project security checklist |
+| `references/` | One file per phase, plus the change flow, project security checklist, risk register and ISO 27001 evidence map |
 | `scripts/estimate.py` | Sums issue sizes into total and remaining duration (`--test` runs its self-check) |
 | `scripts/render_view.py` | Builds the requirements and plan web page (`--test` runs its self-check) |
 
