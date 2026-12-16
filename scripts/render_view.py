@@ -71,7 +71,7 @@ def plan_section(issues):
         "<section><h2>Plan</h2>",
         f'<div class=stats><div><b>{esc(fmt(total))}</b><span>Total ({total / 60:g} h)</span></div>'
         f'<div><b>{esc(fmt(remaining))}</b><span>Remaining ({remaining / 60:g} h)</span></div></div>',
-        table(["Phase", "Large (2 h)", "Medium (1 h)", "Small (30 min)", "Total", "Remaining"], rows),
+        table(["Module (milestone)", "Large (2 h)", "Medium (1 h)", "Small (30 min)", "Total", "Remaining"], rows),
     ]
     if unsized:
         items = "".join(f"<li>#{esc(i.get('number', '?'))} {esc(i.get('title', ''))}</li>" for i in unsized)
@@ -123,7 +123,8 @@ def render(text, issues=None, title="Project"):
     body = [
         f"<main><h1>{esc(title)}</h1>",
         f"<p class=sub>Requirements traceability · Last updated {esc(meta(text, 'Last updated') or '-')}"
-        f" · PR mode: {esc(meta(text, 'PR mode') or 'per issue')}</p>",
+        f" · PR mode: {esc(meta(text, 'PR mode') or 'per issue')}"
+        f" · Milestones: {esc(meta(text, 'Milestones') or 'per module')}</p>",
         f'<div class=stats><div><b>{len(rows)}</b><span>Requirements</span></div>'
         f'<div><b class="pill ok">{counts["yes"]}</b><span>In system</span></div>'
         f'<div><b class="pill warn">{counts["partial"]}</b><span>Partial</span></div>'
@@ -149,6 +150,7 @@ def test():
 
 Last updated: 2026-12-15
 PR mode: per milestone
+Milestones: none
 
 | ID | Client requirement | Module(s) | Source | In system | Issues |
 |----|----|----|----|----|----|
@@ -164,7 +166,7 @@ PR mode: per milestone
     assert len(t["id"][1]) == 2 and t["id"][1][1][1] == "Pay a | b"
     assert t["date"][1][0][1] == "Initial"
     out = render(sample, [{"labels": [{"name": "large"}], "milestone": None, "state": "OPEN"}], "Demo")
-    assert "&lt;email&gt;" in out and "per milestone" in out and "2 hours" in out
+    assert "&lt;email&gt;" in out and "per milestone" in out and "Milestones: none" in out and "2 hours" in out
     assert 'data-status="yes"' in out and "All (2)" in out
     print("ok")
 

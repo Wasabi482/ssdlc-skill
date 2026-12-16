@@ -6,6 +6,7 @@ args:  --add large small ...   sizes of proposed new issues, to show the added t
        --test                  run the self-check
 """
 import json
+import re
 import sys
 
 SIZES = {"large": 120, "medium": 60, "small": 30}  # minutes
@@ -35,8 +36,9 @@ def summarize(issues):
         if not size:
             unsized.append(issue)
             continue
-        phase = (issue.get("milestone") or {}).get("title") or "No phase"
-        row = phases.setdefault(phase, {"large": 0, "medium": 0, "small": 0, "total": 0, "open": 0})
+        prefix = re.match(r"\[([^\]]+)\]", issue.get("title") or "")
+        module = (issue.get("milestone") or {}).get("title") or (prefix and prefix.group(1)) or "No module"
+        row = phases.setdefault(module, {"large": 0, "medium": 0, "small": 0, "total": 0, "open": 0})
         row[size] += 1
         row["total"] += SIZES[size]
         if (issue.get("state") or "OPEN").upper() == "OPEN":
@@ -48,7 +50,7 @@ def report(issues, add):
     phases, unsized = summarize(issues)
     total = sum(r["total"] for r in phases.values())
     remaining = sum(r["open"] for r in phases.values())
-    print("| Phase | Large | Medium | Small | Total | Remaining |")
+    print("| Module | Large | Medium | Small | Total | Remaining |")
     print("|---|---|---|---|---|---|")
     for name in sorted(phases):
         r = phases[name]
@@ -76,11 +78,13 @@ def test():
     issues = [
         {"labels": [{"name": "large"}], "milestone": {"title": "P1"}, "state": "CLOSED"},
         {"labels": [{"name": "Small"}], "milestone": None, "state": "OPEN"},
+        {"title": "[Reports] Export", "labels": [{"name": "medium"}], "milestone": None},
         {"number": 9, "title": "x", "labels": []},
     ]
     phases, unsized = summarize(issues)
     assert phases["P1"]["total"] == 120 and phases["P1"]["open"] == 0
-    assert phases["No phase"]["open"] == 30
+    assert phases["No module"]["open"] == 30
+    assert phases["Reports"]["total"] == 60
     assert len(unsized) == 1
     print("ok")
 

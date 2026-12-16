@@ -19,7 +19,7 @@ secrets, infrastructure, operations, third parties and compliance. It runs at tw
    - **Unknown:** the user doesn't know yet. Name who should find out.
    Give every item an owner (a role or a name).
 4. A Fail item that needs work becomes a sized GitHub issue (`small` / `medium` / `large`) in a
-   "Security setup" or "Go-live" milestone. Show the added time, and ask before creating the
+   "Project security" milestone (treated as its own module, `[Project security]`). Show the added time, and ask before creating the
    issues, the same as the Change flow.
 5. Never change GitHub, cloud or server settings without asking. Show the command, then ask.
 6. In chat, show only the count of Pass / Fail / Unknown and the Fail items as a short list.

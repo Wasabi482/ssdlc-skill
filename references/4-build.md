@@ -9,6 +9,8 @@
   user B's data, invalid input is rejected).
 - If the project has no test setup, propose the standard one for its stack and ask before
   adding it.
+- If the work turns out bigger than its size label, tell the user. Split it into a new issue
+  and show the added time.
 
 ## Branches and PRs
 
@@ -17,16 +19,14 @@ use the default and add the line.
 
 - **Per issue (default):** one branch per issue, `<issue-number>-short-name`, and one PR per
   issue with `Closes #<n>` in the PR description.
-- **Per milestone (only when the user asks for it):** one branch per milestone,
-  `milestone-<n>-short-name`. Commit each issue separately, with `#<n>` in the commit message.
+- **Per milestone (only when the user asks for it):** one branch per milestone (that is, per
+  module), `milestone-<module>`. Commit each issue separately, with `#<n>` in the commit message.
   Open one PR when the milestone's issues are done, listing every issue with `Closes #<n>`.
 
 When the user switches modes, update the PR mode line. Do not switch on your own.
 
 After an issue is fixed, finish phase 5 (Verify). Then push and open the PR, per issue or per
 milestone depending on the mode.
-- If the work turns out bigger than its size label, tell the user. Split it into a new issue
-  and show the added time.
 
 ## Secure coding rules
 

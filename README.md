@@ -11,7 +11,8 @@ and shows the total project time before work starts.
 - **Traceability table:** `docs/requirements-traceability.md` in your project maps each
   requirement to its module, its source, whether it is in the system, and its issues. Row
   changes always need your approval.
-- **Planning:** modules become phases (GitHub milestones) and issues labeled `small` (30 min),
+- **Planning:** each module becomes a GitHub milestone (asked once; on by default) holding its
+  issues, labeled `small` (30 min),
   `medium` (1 h) or `large` (2 h). The total duration is shown before development starts.
 - **Changes:** each new feature or change gets your approval, its own sized issues, and the
   added time.

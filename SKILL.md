@@ -71,6 +71,8 @@ browser, and the traceability file's GitHub link.
 - **Show the plan and durations before starting**, and ask before creating issues on GitHub.
 - **Unit tests pass before every push.** Write tests while building, and run the full suite
   before pushing. Never push with failing tests.
+- **One milestone per module by default.** Ask once whether to use milestones; save the
+  answer as the "Milestones" line in the traceability table.
 - **One PR per issue by default.** Use one PR per milestone only when the user asks for it.
   The choice is saved as the "PR mode" line in the traceability table.
 - **Totals come from the script**, not mental math:

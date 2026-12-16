@@ -47,6 +47,7 @@ Save it as `docs/requirements-traceability.md` in the project:
 
 Last updated: <YYYY-MM-DD>
 PR mode: per issue
+Milestones: per module
 
 | ID | Client requirement | Module(s) | Source | In system | Issues |
 |----|--------------------|-----------|--------|-----------|--------|
