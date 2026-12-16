@@ -23,6 +23,9 @@ Show the user, before changing anything:
    `gh issue list --state all --limit 1000 --json number,title,labels,milestone,state | python3 ~/.claude/skills/ssdlc/scripts/estimate.py --add large small`
    (list the size of each new issue after `--add`).
 
+4. **Deployed system:** if the system is live, also show the checks below and add their work
+   to the issues.
+
 Ask: "Apply this change to the requirements table and create these issues?"
 
 ## 3. Apply after a yes
@@ -36,6 +39,24 @@ Ask: "Apply this change to the requirements table and create these issues?"
 4. Republish the Artifact page, and show the new total duration and the link in chat.
 
 If the user says no, change nothing.
+
+## Deployed system checks
+
+When the change goes into a system that is already live, plan for these. Each item that needs
+work becomes part of an issue, so its time is counted:
+
+- **Regression tests first:** before changing existing behavior, write tests that pin down
+  what it does today, then change it. Run the whole suite before pushing.
+- **Live data:** database migrations must work on existing records, be reversible, and run
+  after a backup. Plan how existing data is converted or filled in for new fields.
+- **Compatibility:** do not break existing users, API clients, mobile app versions or
+  integrations. If something must break, plan a transition (old and new side by side, a
+  version, or a notice to the client).
+- **Rollout:** test on staging first. Consider a feature flag for risky changes. Agree a deploy
+  window with the client if users will notice downtime.
+- **Rollback:** how to undo the release, including the migration.
+- **Touched old code:** security review the existing files the change touches. Findings in old
+  code go to the risk register; fix them in their own issue, not mixed into the change.
 
 ## Emergency fixes (hotfix)
 

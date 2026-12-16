@@ -25,13 +25,19 @@ It keeps two things true at all times:
 | 5. Verify | Ready for PR / merge | [references/5-verify.md](references/5-verify.md) |
 | 6. Release | Ready to release / deploy | [references/6-release.md](references/6-release.md) |
 | Change | New feature, or a change to an existing module, at any time; includes emergency hotfixes | [references/change-request.md](references/change-request.md) |
+| Existing project | Code exists but there is no traceability table | [references/existing-project.md](references/existing-project.md) |
 | Risk register | A finding or risk is not fixed right away | [references/risk-register.md](references/risk-register.md) |
 | ISO 27001 evidence | The user mentions ISO 27001, an audit, or asks where the evidence is | [references/iso27001-evidence.md](references/iso27001-evidence.md) |
 
 ## Start of every development session
 
 1. Look for `docs/requirements-traceability.md` in the project.
-   - **Missing:** start at phase 1. Do not write code before the table and plan are approved.
+   - **Missing, new project (no code yet):** start at phase 1. Do not write code before the
+     table and plan are approved.
+   - **Missing, existing or deployed project (code already there):** follow
+     [references/existing-project.md](references/existing-project.md). It asks whether to
+     handle just the requested change or onboard the whole system. Never block a client change
+     or an urgent fix on full onboarding.
    - **Present:** read it. Show a short status (how many requirements are Yes / Partial / No)
      and the remaining duration (run the estimate script, see phase 2).
    - If `docs/risk-register.md` exists, mention in one line any finding past its fix deadline

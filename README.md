@@ -16,6 +16,9 @@ and shows the total project time before work starts.
   total duration is shown before development starts.
 - **Changes:** each new feature or change gets your approval, its own sized issues, and the
   added time.
+- **Existing or deployed projects:** for a client change on a live system, map only the parts
+  the change touches and deliver it right away (with regression tests, safe migrations,
+  compatibility, staging and rollback), or onboard the whole system with a security baseline.
 - **Security in every phase:** quick threat model, secure coding rules, unit tests and
   dependency/secret scans before every push, security code review, and a release checklist.
 - **Project security checklist:** `docs/project-security.md` covers repository settings,
@@ -89,7 +92,7 @@ Restart Claude Code. The skill starts when you begin development work, or type `
 | Path | Purpose |
 |---|---|
 | `SKILL.md` | Main instructions: phases, session start, rules |
-| `references/` | One file per phase, plus the change flow, project security checklist, risk register and ISO 27001 evidence map |
+| `references/` | One file per phase, plus existing project onboarding, the change flow, project security checklist, risk register and ISO 27001 evidence map |
 | `scripts/estimate.py` | Sums issue sizes into total and remaining duration (`--test` runs its self-check) |
 | `scripts/render_view.py` | Builds the requirements and plan web page (`--test` runs its self-check) |
 
