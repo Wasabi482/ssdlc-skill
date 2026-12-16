@@ -52,6 +52,52 @@ By default, every module gets its own GitHub milestone holding all of that modul
 Modules are built in dependency order: foundations such as setup, database and authentication
 first, then core features, then the rest.
 
+## Existing or deployed projects
+
+The skill also works on projects that already have code or are live. When it finds code but no
+`docs/requirements-traceability.md`, it asks which path to take:
+
+### 1. Just this change (recommended when a client request is waiting)
+
+For example: the system is deployed, the client asks for a modification, and you have a few
+requirements of your own.
+
+1. **Requirements:** the client's request (document or typed) and your own additions, with
+   source "Developer, <date>".
+2. **Map only what the change touches:** the existing features it affects are added to the
+   table with source `Existing code (<path>)` and In system "Yes". The table is marked
+   `Scope: partial` and grows with each later change.
+3. **Change flow:** impact, sized issues in the module's milestone, added duration, your
+   approval, then build.
+4. **Deployed system checks**, counted in the issues:
+   - Regression tests that pin down today's behavior before it changes
+   - Database migrations that work on existing records, can be reversed, and run after a
+     backup
+   - Compatibility with existing users, API clients, app versions and integrations
+   - Staging first, a feature flag for risky changes, a deploy window agreed with the client
+   - A rollback plan, including the migration
+5. **Security:** the normal checks on the change, plus a review of the old files it touches.
+   Problems in old code go to the risk register with their own issue, not mixed into the
+   client's change.
+6. **Project security checklist:** offered after the change is delivered, not before.
+
+### 2. Full onboarding
+
+Maps the whole system when there is time:
+
+1. Builds the requirements table from the code, routes, models, docs and issues, for you to
+   confirm.
+2. Compares it with the original client requirements: requirements never built, and features
+   nobody asked for.
+3. Runs a read-only security baseline: full code review, dependency and license scans, a secret
+   scan of the whole git history, the project security checklist, and a configuration baseline
+   from production. Every finding goes to the risk register with a deadline.
+4. Sizes the existing open issues, puts them in milestones, and shows the time needed to close
+   the gaps.
+
+Urgent fixes on the live system can use the hotfix path at any time. Onboarding never blocks
+them, and it never changes production.
+
 ## ISO 27001
 
 The skill carries out the development controls of ISO/IEC 27001:2022 Annex A (mainly 8.25-8.33,
